@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>ServisKu — Data Servis & Garansi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section class="auth-view" id="authView">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></svg>
+                </div>
+                <div class="brand-name">Servis<span>Ku</span></div>
+            </div>
+            <div class="auth-intro">
+                <p class="auth-eyebrow">RUANG KERJA SERVIS ANDA</p>
+                <h1 id="authTitle">Masuk ke akun</h1>
+                <p id="authSubtitle">Kelola data servis dan garansi yang tersimpan di perangkat ini.</p>
+            </div>
+            <div class="auth-storage-notice">
+                Data dan akun hanya tersimpan di browser/perangkat ini, tidak tersinkron ke perangkat lain. Hapus data browser dapat menghapus data ServisKu.
+            </div>
+            <form class="auth-form" id="authForm">
+                <div class="field">
+                    <label for="authEmail">Email</label>
+                    <input id="authEmail" name="email" type="email" maxlength="320" autocomplete="email" required placeholder="nama@email.com">
+                </div>
+                <div class="field">
+                    <label for="authPassword">Kata sandi</label>
+                    <div class="password-input">
+                        <input id="authPassword" name="password" type="password" maxlength="128" autocomplete="current-password" required placeholder="Masukkan kata sandi">
+                        <button class="password-toggle" type="button" data-password-toggle="authPassword" aria-controls="authPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
+                    </div>
+                </div>
+                <div class="auth-options">
+                    <span class="remember-hint">Akun dan data servis hanya tersedia di perangkat ini.</span>
+                </div>
+                <button class="primary-btn auth-submit" id="authSubmit" type="submit">Masuk</button>
+                <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
+            </form>
+            <p class="auth-switch" id="authSwitch">
+                <span id="authSwitchText">Belum punya akun?</span>
+                <button class="text-button" id="toggleAuthMode" type="button">Daftar</button>
+            </p>
+            <div class="auth-footnote">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                <span>Kata sandi di-hash di browser; data servis lokal tidak terenkripsi.</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="app" id="appShell" hidden>
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></svg>
+                </div>
+                <div class="brand-name">Servis<span>Ku</span></div>
+            </div>
+            <div class="nav-label">MENU UTAMA</div>
+            <button class="nav-item active" id="servicesNav" type="button" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+                Data Servis
+            </button>
+            <button class="nav-item" id="profileNav" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+                Profil
+            </button>
+            <div class="side-note">
+                <strong>Garansi lebih terpantau</strong>
+                <p>Catat setiap servis dan lihat masa garansi pelanggan dalam satu tempat.</p>
+            </div>
+        </aside>
+
+        <main>
+            <header class="topbar">
+                <div class="breadcrumb">Menu utama <span aria-hidden="true">/</span> <strong id="pageBreadcrumb">Data Servis</strong></div>
+                <div class="topbar-actions">
+                    <div class="today" id="todayLabel"></div>
+                    <span class="storage-mode-badge" id="storageModeBadge" hidden></span>
+                    <span class="account-email" id="accountEmail"></span>
+                    <div class="profile-menu" id="profileMenu">
+                        <button class="secondary-btn profile-menu-button" id="profileMenuButton" type="button" aria-controls="profileMenuItems" aria-expanded="false">
+                            Profil
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="profile-menu-items" id="profileMenuItems" hidden>
+                            <button class="profile-menu-item" id="profileMenuProfile" type="button">Halaman profil</button>
+                            <button class="profile-menu-item logout-menu-item" id="logoutButton" type="button">Keluar</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="content" id="servicesPage">
+                <section class="heading-row">
+                    <div>
+                        <p class="welcome-message" id="welcomeMessage"></p>
+                        <h1>Data servis</h1>
+                        <p class="subtitle">Kelola riwayat layanan dan pantau masa garansi pelanggan.</p>
+                    </div>
+                    <button class="primary-btn" id="addButton" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        Tambah servis
+                    </button>
+                </section>
+
+                <section class="stats" aria-label="Ringkasan servis">
+                    <article class="stat-card">
+                        <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><path d="m8 12 2.5 2.5L16 9"/></svg></div>
+                        <div><div class="stat-label">Total servis</div><div class="stat-number" id="totalCount">0</div></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                        <div><div class="stat-label">Garansi aktif</div><div class="stat-number" id="activeCount">0</div></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                        <div><div class="stat-label">Segera berakhir</div><div class="stat-number" id="soonCount">0</div></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6m0-6 6 6"/></svg></div>
+                        <div><div class="stat-label">Garansi berakhir</div><div class="stat-number" id="expiredCount">0</div></div>
+                    </article>
+                </section>
+
+                <section class="panel" aria-labelledby="listTitle">
+                    <div class="panel-top">
+                        <div>
+                            <h2 class="panel-title" id="listTitle">Riwayat servis</h2>
+                            <p class="panel-caption">Informasi pelanggan, layanan, dan status garansi.</p>
+                        </div>
+                        <div class="tools">
+                            <label class="search-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                                <input class="search" id="searchInput" type="search" placeholder="Cari nama atau perangkat..." aria-label="Cari nama pelanggan atau perangkat">
+                            </label>
+                            <select class="filter-select" id="statusFilter" aria-label="Filter status garansi">
+                                <option value="all">Semua status</option>
+                                <option value="active">Aktif</option>
+                                <option value="soon">Segera berakhir</option>
+                                <option value="expired">Berakhir</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PELANGGAN</th>
+                                    <th>JENIS SERVIS</th>
+                                    <th>TANGGAL SERVIS</th>
+                                    <th>GARANSI</th>
+                                    <th>BERLAKU SAMPAI</th>
+                                    <th>STATUS</th>
+                                    <th><span class="sr-only">AKSI</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="serviceRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty" id="emptyState" hidden>
+                        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8m-8 4h4"/></svg></div>
+                        <h3 id="emptyTitle">Belum ada data servis</h3>
+                        <p id="emptyMessage">Mulai dengan mencatat servis pertama Anda.</p>
+                        <button class="primary-btn" id="emptyAddButton" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                            Tambah servis
+                        </button>
+                    </div>
+                    <div class="table-footer" id="listFooter">Menampilkan 0 servis</div>
+                </section>
+            </div>
+            <div class="content profile-page" id="profilePage" hidden>
+                <section class="heading-row">
+                    <div>
+                        <h1>Profil</h1>
+                        <p class="subtitle">Informasi akun lokal dan pengaturan kata sandi.</p>
+                    </div>
+                </section>
+                <div class="profile-layout">
+                    <section class="panel profile-card" aria-labelledby="profileInfoTitle">
+                        <div class="panel-top">
+                            <div>
+                                <h2 class="panel-title" id="profileInfoTitle">Informasi akun</h2>
+                                <p class="panel-caption">Akun ini tersimpan di browser/perangkat ini.</p>
+                            </div>
+                        </div>
+                        <dl class="profile-details">
+                            <div>
+                                <dt>Email</dt>
+                                <dd id="profileEmail"></dd>
+                            </div>
+                            <div>
+                                <dt>Penyimpanan</dt>
+                                <dd>Perangkat ini saja</dd>
+                            </div>
+                        </dl>
+                    </section>
+                    <section class="panel profile-card" aria-labelledby="changePasswordTitle">
+                        <div class="panel-top">
+                            <div>
+                                <h2 class="panel-title" id="changePasswordTitle">Ganti kata sandi</h2>
+                                <p class="panel-caption">Gunakan minimal 12 karakter untuk kata sandi baru.</p>
+                            </div>
+                        </div>
+                        <form class="profile-form" id="profilePasswordForm">
+                            <div class="field">
+                                <label for="currentPassword">Kata sandi saat ini</label>
+                                <div class="password-input">
+                                    <input id="currentPassword" name="currentPassword" type="password" maxlength="128" autocomplete="current-password" required>
+                                    <button class="password-toggle" type="button" data-password-toggle="currentPassword" aria-controls="currentPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="newPassword">Kata sandi baru</label>
+                                <div class="password-input">
+                                    <input id="newPassword" name="newPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+                                    <button class="password-toggle" type="button" data-password-toggle="newPassword" aria-controls="newPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="confirmPassword">Ulangi kata sandi baru</label>
+                                <div class="password-input">
+                                    <input id="confirmPassword" name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+                                    <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-controls="confirmPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
+                                </div>
+                            </div>
+                            <p class="auth-message" id="profilePasswordMessage" role="status" aria-live="polite" hidden></p>
+                            <button class="primary-btn" id="changePasswordButton" type="submit">Simpan kata sandi baru</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="serviceDialog" aria-labelledby="dialogTitle">
+        <form id="serviceForm">
+            <div class="modal-head">
+                <div>
+                    <h2 id="dialogTitle">Tambah data servis</h2>
+                    <p>Isi rincian layanan dan masa garansi pelanggan.</p>
+                </div>
+                <button class="close-btn" id="closeDialog" type="button" aria-label="Tutup">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="form-body">
+                <div class="field">
+                    <label for="customerName">Nama pelanggan <span>*</span></label>
+                    <input id="customerName" name="customer" type="text" maxlength="80" autocomplete="name" required placeholder="Contoh: Andi Saputra">
+                </div>
+                <div class="field">
+                    <label for="phone">Nomor telepon</label>
+                    <input id="phone" name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="Contoh: 0812 3456 7890">
+                </div>
+                <div class="field">
+                    <label for="device">Perangkat / barang <span>*</span></label>
+                    <input id="device" name="device" type="text" maxlength="100" required placeholder="Contoh: Laptop ASUS VivoBook">
+                </div>
+                <div class="field">
+                    <label for="serviceType">Jenis servis <span>*</span></label>
+                    <input id="serviceType" name="serviceType" type="text" maxlength="100" required placeholder="Contoh: Ganti baterai">
+                </div>
+                <div class="field">
+                    <label for="serviceDate">Tanggal servis <span>*</span></label>
+                    <input id="serviceDate" name="serviceDate" type="date" required>
+                </div>
+                <div class="field">
+                    <label for="warrantyMonths">Masa garansi <span>*</span></label>
+                    <select id="warrantyMonths" name="warrantyMonths" required>
+                        <option value="1">1 bulan</option>
+                        <option value="3" selected>3 bulan</option>
+                        <option value="6">6 bulan</option>
+                        <option value="12">12 bulan</option>
+                        <option value="18">18 bulan</option>
+                        <option value="24">24 bulan</option>
+                        <option value="36">36 bulan</option>
+                    </select>
+                    <span class="field-hint">Tanggal akhir garansi dihitung otomatis.</span>
+                </div>
+                <div class="field full">
+                    <label for="notes">Catatan</label>
+                    <textarea id="notes" name="notes" maxlength="500" placeholder="Detail kerusakan, tindakan, atau catatan lainnya (opsional)"></textarea>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="secondary-btn" id="cancelDialog" type="button">Batal</button>
+                <button class="primary-btn" type="submit">Simpan data servis</button>
+            </div>
+        </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+
